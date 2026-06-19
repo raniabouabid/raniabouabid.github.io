@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rania Bouabid — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1B2A;
+    --ink-2:#142436;
+    --copper:#C97C4D;
+    --copper-soft: rgba(201,124,77,0.35);
+    --paper:#F2EFE9;
+    --slate:#7F94AC;
+    --signal:#6FA98C;
+    --line: rgba(242,239,233,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--copper);color:var(--ink);}
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  /* ---- Trace line signature element ---- */
+  .trace{
+    position:fixed;
+    left:0; top:0;
+    width:3px; height:100%;
+    z-index:5;
+    pointer-events:none;
+  }
+  .trace-line{
+    position:absolute;
+    left:0; top:0;
+    width:100%;
+    background:linear-gradient(180deg, transparent, var(--copper) 20%, var(--copper) 80%, transparent);
+    transition:height 0.1s linear;
+  }
+  .trace-dot{
+    position:absolute;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--copper);
+    box-shadow:0 0 12px 3px var(--copper-soft);
+  }
+
+  @media (max-width: 720px){
+    .trace{display:none;}
+  }
+
+  nav{
+    position:fixed; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px 48px;
+    z-index:10;
+    mix-blend-mode:difference;
+  }
+  .nav-id{font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.05em; color:var(--paper);}
+  .nav-links{display:flex; gap:32px; font-family:'JetBrains Mono',monospace; font-size:12px;}
+  .nav-links a{color:var(--paper); text-decoration:none; letter-spacing:0.08em; opacity:0.7; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+
+  section{
+    padding:140px 48px 100px;
+    max-width:1100px;
+    margin:0 auto;
+    position:relative;
+  }
+
+  /* ---- HERO ---- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:0;
+    padding-bottom:0;
+  }
+  .status-line{
+    display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--signal);
+    margin-bottom:28px;
+    letter-spacing:0.05em;
+  }
+  .pulse{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--signal);
+    box-shadow:0 0 0 0 rgba(111,169,140,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(111,169,140,0.5);}
+    70%{box-shadow:0 0 0 10px rgba(111,169,140,0);}
+    100%{box-shadow:0 0 0 0 rgba(111,169,140,0);}
+  }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(48px, 9vw, 104px);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+    color:var(--paper);
+  }
+  .hero h1 span{color:var(--copper);}
+  .hero-sub{
+    margin-top:28px;
+    max-width:560px;
+    font-size:18px;
+    line-height:1.6;
+    color:var(--slate);
+  }
+  .hero-meta{
+    display:flex; gap:48px;
+    margin-top:64px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--slate); letter-spacing:0.08em;}
+  .hero-meta strong{display:block; font-family:'Inter',sans-serif; font-size:14px; color:var(--paper); font-weight:500; margin-top:6px;}
+
+  /* ---- SECTION LABELS ---- */
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--copper);
+    letter-spacing:0.12em;
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:24px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:24px; height:1px;
+    background:var(--copper);
+  }
+  h2.title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(32px,4vw,44px);
+    font-weight:600;
+    margin-bottom:36px;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---- ABOUT ---- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:64px;
+  }
+  .about-grid p{
+    font-size:17px;
+    line-height:1.8;
+    color:#D7D2C7;
+  }
+  .about-grid p + p{margin-top:18px;}
+  .stack-list{
+    border-left:1px solid var(--line);
+    padding-left:28px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .stack-list .row{display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--slate);}
+  .stack-list .row b{color:var(--paper); font-weight:500;}
+
+  @media (max-width:800px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---- STAGE / TIMELINE ---- */
+  .stage-card{
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:40px;
+    background:linear-gradient(180deg, var(--ink-2), transparent);
+    position:relative;
+    overflow:hidden;
+  }
+  .stage-card::before{
+    content:'';
+    position:absolute; top:0; left:0;
+    width:3px; height:100%;
+    background:var(--copper);
+  }
+  .stage-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:16px;
+    margin-bottom:28px;
+  }
+  .stage-head h3{font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:600;}
+  .stage-head span{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--signal); border:1px solid rgba(111,169,140,0.3); padding:6px 12px; border-radius:20px;}
+  .stage-card p{color:#D7D2C7; line-height:1.75; font-size:16px; max-width:680px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--paper);
+    background:rgba(242,239,233,0.06);
+    border:1px solid var(--line);
+    padding:7px 14px;
+    border-radius:20px;
+    letter-spacing:0.03em;
+  }
+
+  /* ---- PROJECTS ---- */
+  .proj-grid{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  .proj-card{
+    border:1px solid var(--line);
+    padding:36px;
+    transition:border-color .25s;
+    color:inherit;
+    display:block;
+    position:relative;
+  }
+  .proj-card:hover{
+    border-color:var(--copper-soft);
+  }
+  .proj-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:16px;
+    margin-bottom:22px;
+  }
+  .proj-num{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--slate); letter-spacing:0.08em;}
+  .proj-card h4{font-family:'Space Grotesk',sans-serif; font-size:28px; margin:10px 0 0; font-weight:600;}
+  .proj-status{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--slate); border:1px solid var(--line); padding:6px 12px; border-radius:20px; white-space:nowrap; height:fit-content;}
+  .proj-desc{color:#D7D2C7; font-size:15.5px; line-height:1.7; max-width:680px; margin-bottom:28px;}
+  .proj-modules{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-bottom:24px;
+  }
+  .proj-modules div{
+    background:var(--ink);
+    padding:16px 18px;
+  }
+  .proj-modules .m-label{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--copper); letter-spacing:0.06em; margin-bottom:6px;}
+  .proj-modules .m-text{font-size:13px; color:var(--paper);}
+  .proj-stack-row{display:flex; flex-wrap:wrap; gap:10px;}
+
+  /* ---- CONTACT ---- */
+  .contact{text-align:left;}
+  .contact h2.title{margin-bottom:20px;}
+  .contact-sub{color:var(--slate); font-size:17px; max-width:480px; margin-bottom:48px; line-height:1.7;}
+  .contact-links{display:flex; flex-direction:column; gap:0;}
+  .contact-links a{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 4px;
+    border-top:1px solid var(--line);
+    text-decoration:none;
+    color:var(--paper);
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(20px,3vw,28px);
+    font-weight:500;
+    transition:padding-left .25s, color .25s;
+  }
+  .contact-links a:last-child{border-bottom:1px solid var(--line);}
+  .contact-links a:hover{padding-left:16px; color:var(--copper);}
+  .contact-links span.mono{font-size:12px; color:var(--slate);}
+
+  footer{
+    padding:40px 48px;
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--slate);
+    border-top:1px solid var(--line);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  @media (max-width:720px){
+    nav{padding:18px 24px;}
+    .nav-links{display:none;}
+    section{padding:120px 24px 80px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="trace">
+  <div class="trace-line" id="traceLine"></div>
+  <div class="trace-dot" id="traceDot"></div>
+</div>
+
+<nav>
+  <div class="nav-id mono">RB / 2026</div>
+  <div class="nav-links">
+    <a href="#about">À PROPOS</a>
+    <a href="#stage">STAGE</a>
+    <a href="#projects">PROJETS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="status-line mono">
+    <span class="pulse"></span>
+    DISPONIBLE — STAGE D'ÉTÉ EN COURS
+  </div>
+  <h1 class="display">Rania<br>Bouabid<span>.</span></h1>
+  <p class="hero-sub">Étudiante ingénieure en Télécommunications & Réseaux à l'ENET'COM. Je m'intéresse aux infrastructures réseau, aux systèmes d'information industriels et au développement.</p>
+  <div class="hero-meta">
+    <div>BASÉE À<strong>Sfax, Tunisie</strong></div>
+    <div>FORMATION<strong>ENET'COM</strong></div>
+    <div>STAGE ACTUEL<strong>Dräxlmaier — METS Sousse</strong></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="eyebrow">À PROPOS</div>
+  <h2 class="title display">Le réseau, vu comme une architecture vivante.</h2>
+  <div class="about-grid">
+    <div>
+      <p>Je suis étudiante en école d'ingénieur à l'ENET'COM (École Nationale d'Électronique et des Télécommunications de Sfax), où je me spécialise dans les réseaux et télécommunications.</p>
+      <p>Ce qui m'intéresse particulièrement, c'est la manière dont une infrastructure réseau et les systèmes d'information se combinent pour faire tourner une organisation entière — du protocole jusqu'à l'utilisateur final. C'est exactement ce que j'explore actuellement durant mon stage d'été.</p>
+    </div>
+    <div class="stack-list mono">
+      <div class="row"><span>Langues</span><b>FR / AR / EN</b></div>
+      <div class="row"><span>Domaine</span><b>Réseaux & IT</b></div>
+      <div class="row"><span>Outils</span><b>LaTeX, HTML</b></div>
+      <div class="row"><span>Intérêt</span><b>Infra. réseau</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="stage">
+  <div class="eyebrow">EXPÉRIENCE EN COURS</div>
+  <h2 class="title display">Stage d'été — Dräxlmaier</h2>
+  <div class="stage-card">
+    <div class="stage-head">
+      <h3 class="display">Département IT — METS Sousse</h3>
+      <span class="mono">● EN COURS</span>
+    </div>
+    <p>Stage au sein du département informatique de Dräxlmaier METS Sousse, l'un des cinq sites du groupe en Tunisie. J'étudie l'architecture réseau du site (MPLS, Backbone, supervision) ainsi que les deux systèmes d'information centraux qui font fonctionner la production : SAP et MES.</p>
+    <div class="tag-row">
+      <span class="tag">MPLS</span>
+      <span class="tag">Backbone</span>
+      <span class="tag">Riverbed</span>
+      <span class="tag">VNC</span>
+      <span class="tag">SAP</span>
+      <span class="tag">MES</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="eyebrow">PROJETS</div>
+  <h2 class="title display">Travaux & expérimentations</h2>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-top">
+        <div>
+          <div class="proj-num mono">01 / PROJET SCOLAIRE</div>
+          <h4 class="display">GMAO — Gestion de Maintenance Assistée par Ordinateur</h4>
+        </div>
+        <span class="proj-status mono">CODE COMPLET</span>
+      </div>
+      <p class="proj-desc">Application web centralisant la gestion de la maintenance industrielle : planification, traçabilité et analyse de toutes les interventions sur le parc machines d'une entreprise. Conçue pour répondre à un problème concret — le suivi papier des pannes, qui fait perdre l'historique et retarde la détection des anomalies.</p>
+      <div class="proj-modules">
+        <div><div class="m-label">MODULE</div><div class="m-text">Gestion des pannes</div></div>
+        <div><div class="m-label">MODULE</div><div class="m-text">Interventions</div></div>
+        <div><div class="m-label">MODULE</div><div class="m-text">Parc machines</div></div>
+        <div><div class="m-label">MODULE</div><div class="m-text">Dashboard KPIs</div></div>
+        <div><div class="m-label">MODULE</div><div class="m-text">Alertes intelligentes</div></div>
+        <div><div class="m-label">MODULE</div><div class="m-text">Planning techniciens</div></div>
+      </div>
+      <div class="proj-stack-row">
+        <span class="tag">PHP 8</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">JavaScript / Chart.js</span>
+        <span class="tag">Python</span>
+        <span class="tag">Bootstrap 5</span>
+        <span class="tag">XAMPP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="eyebrow">CONTACT</div>
+  <h2 class="title display">Discutons.</h2>
+  <p class="contact-sub">Ouverte aux opportunités, échanges techniques, ou simplement à parler réseaux et systèmes d'information.</p>
+  <div class="contact-links">
+    <a href="https://github.com/raniabouabid" target="_blank" rel="noopener">
+      GitHub <span class="mono">@raniabouabid</span>
+    </a>
+    <a href="mailto:contact@raniabouabid.me">
+      Email <span class="mono">contact@raniabouabid.me</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 RANIA BOUABID</span>
+  <span>RANIABOUABID.ME</span>
+</footer>
+
+<script>
+  // Trace line that fills with scroll progress, dot tracks position
+  const traceLine = document.getElementById('traceLine');
+  const traceDot = document.getElementById('traceDot');
+  function updateTrace(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+    const vh = window.innerHeight;
+    traceLine.style.height = (progress * vh) + 'px';
+    traceDot.style.top = (progress * vh) + 'px';
+  }
+  window.addEventListener('scroll', updateTrace);
+  window.addEventListener('resize', updateTrace);
+  updateTrace();
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('section');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.opacity = 1;
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, {threshold:0.1});
+  reveals.forEach(s=>{
+    s.style.opacity = 0;
+    s.style.transform = 'translateY(24px)';
+    s.style.transition = 'opacity .7s ease, transform .7s ease';
+    io.observe(s);
+  });
+  document.querySelector('.hero').style.opacity = 1;
+  document.querySelector('.hero').style.transform = 'translateY(0)';
+</script>
+
+</body>
+</html>
